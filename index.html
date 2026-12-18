@@ -98,7 +98,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <p class="lead">Não precisa de cardápio digital nem de digitar nada. O cliente pede pelo WhatsApp como sempre, até por áudio, e a comanda sai na sua impressora com total, troco e endereço.</p>
     <div class="acao">
       <a class="cta" href="#planos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Ver os planos</a>
-      <small>A partir de R$ 39,90/mês · instalação inclusa · cancela quando quiser</small>
+      <small>A partir de R$ 39,90/mês · instala com guia passo a passo · cancela quando quiser</small>
     </div>
     <div class="demo">
       <div>
@@ -380,6 +380,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .plano .cta{width:100%;background:#0f4a35;color:#fff;box-shadow:none}
 .plano .cta:hover{background:#13603f}
 .plano.top .cta{background:var(--zap);color:var(--zapink)}
+.impl{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px 32px;align-items:center;background:#fff;color:#1b1915;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 20px 50px #0003}
+.impl h3{font-size:24px;margin:10px 0 8px}
+.impl p{margin:0;color:#4d4840;font-size:16px;line-height:1.55}
+.impl-tag{display:inline-block;background:#e8f6ee;color:#13804c;font:800 12px Inter;letter-spacing:.06em;border-radius:99px;padding:6px 12px}
+.impl .preco{margin:0 0 4px}
+.impl .cta{width:100%;margin-top:14px;background:#0f4a35;color:#fff;box-shadow:none}
+.impl .cta:hover{background:#13603f}
+@media(max-width:760px){.impl{grid-template-columns:1fr}}
 .juntos{margin-top:26px;text-align:center;color:#d7e7dc;font-size:16px}
 .juntos b{color:#fff}
 @media(max-width:820px){.pl{grid-template-columns:1fr}}
@@ -422,7 +430,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="band secao planos" id="planos">
   <div class="wrap">
     <h2>Escolha o seu plano</h2>
-    <p class="intro">Os dois têm instalação inclusa, pedidos ilimitados e nenhuma fidelidade.</p>
+    <p class="intro">Os dois têm pedidos ilimitados e nenhuma fidelidade.</p>
     <div class="pl" id="oferta">
       <div class="plano">
         <h3>Start</h3>
@@ -467,7 +475,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
         <a class="cta" id="cfCta" href="#planos" data-cta="basico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span id="cfCtaTxt">Quero o Start</span></a></div>
       </div>
     </div></dialog>
-    <p class="juntos"><b>Nos dois planos:</b> a gente instala, cadastra seu cardápio e testa a impressora com você. Cancela quando quiser.</p>
+    <div class="impl">
+      <div>
+        <span class="impl-tag">OPCIONAL · PAGA UMA VEZ SÓ</span>
+        <h3>Implementação feita pela nossa equipe</h3>
+        <p>Você pode instalar sozinho, com o guia passo a passo do programa. Se preferir não se preocupar com nada, a gente conecta na sua máquina, configura a impressora e deixa o cardápio certinho, sem erro e sem faltar nada.</p>
+      </div>
+      <div class="impl-preco">
+        <div class="preco">R$ 59,90<small> uma vez</small></div>
+        <div class="preco-obs">Depois, só a mensalidade do plano</div>
+        <a class="cta" href="#planos" data-cta="implementacao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Quero a implementação</a>
+      </div>
+    </div>
+    <p class="juntos">Cancela quando quiser, sem multa.</p>
   </div>
 </section>
 
@@ -487,7 +507,7 @@ footer b{color:#fff;font:900 22px Archivo,sans-serif;display:block;margin-bottom
 <section class="band secao perg">
   <h2>Perguntas frequentes</h2>
   <div class="faq">
-    <details><summary>Preciso ter cardápio digital?</summary><p>Não. O cliente continua pedindo pelo WhatsApp do jeito que já pede. Você só passa sua lista de produtos e preços uma vez, e a gente cadastra na instalação.</p></details>
+    <details><summary>Preciso ter cardápio digital?</summary><p>Não. O cliente continua pedindo pelo WhatsApp do jeito que já pede. Você cadastra sua lista de produtos e preços uma vez: manda a foto, o PDF ou cola o texto, e a IA organiza. Se preferir, a nossa equipe cadastra pra você na implementação.</p></details>
     <details><summary>Funciona com a impressora que eu tenho?</summary><p>Funciona com qualquer impressora instalada no computador da loja: térmica de cupom (a mais comum em delivery), de rede ou até jato de tinta.</p></details>
     <details><summary>Preciso trocar meu número de WhatsApp?</summary><p>Não. Usa o mesmo número da loja, conectado como no WhatsApp Web. O celular continua funcionando normal, e você vê e responde as conversas como sempre.</p></details>
     <details><summary>E se o cliente mandar áudio?</summary><p>A inteligência artificial ouve o áudio e coloca os itens na comanda. Pelo painel você também pode ouvir o áudio original.</p></details>
@@ -496,7 +516,7 @@ footer b{color:#fff;font:900 22px Archivo,sans-serif;display:block;margin-bottom
     <details><summary>Serve pros pedidos do iFood?</summary><p>O Zap Comanda é pros pedidos que chegam direto no seu WhatsApp, sem taxa de aplicativo. Os do iFood continuam saindo pelo próprio iFood.</p></details>
     <details><summary>Qual a diferença entre o Start e o Pro?</summary><p>No Start, o Zap Comanda lê o pedido, imprime a comanda e manda o resumo pro cliente, e a conversa continua com você. No Pro, um robô conversa com o cliente: tira dúvidas, anota, confere o endereço e só imprime depois que o cliente confirma.</p></details>
     <details><summary>Posso começar no Start e mudar pro Pro depois?</summary><p>Pode. É só chamar a gente no WhatsApp que a troca é feita na hora, sem reinstalar nada.</p></details>
-    <details><summary>A instalação é cobrada à parte?</summary><p>Não. A instalação está inclusa: a gente instala no computador da loja, conecta seu WhatsApp, cadastra o cardápio e testa a impressora com você.</p></details>
+    <details><summary>A instalação é cobrada à parte?</summary><p>Instalar sozinho não custa nada: o programa tem um guia passo a passo. Se preferir que a gente faça tudo, a implementação custa R$ 59,90, uma única vez: conectamos na sua máquina, configuramos a impressora e deixamos o cardápio certinho. Depois, só a mensalidade do plano.</p></details>
   </div>
 </section>
 
@@ -513,6 +533,7 @@ const WHATS = '18991886090';
 const MSGS = {
   basico: 'Oi! Vi a página do Zap Comanda e quero o plano Start, de R$ 39,90 por mês.',
   pro: 'Oi! Vi a página do Zap Comanda e quero o plano Pro, de R$ 97,90 por mês.',
+  implementacao: 'Oi! Vi a página do Zap Comanda e quero a implementação feita pela equipe (R$ 59,90, uma vez).',
 };
 if (WHATS) {
   const num = WHATS.replace(/\D/g, '').replace(/^55/, '');
