@@ -385,7 +385,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .impl p{margin:0;color:#4d4840;font-size:16px;line-height:1.55}
 .impl-tag{display:inline-block;background:#e8f6ee;color:#13804c;font:800 12px Inter;letter-spacing:.06em;border-radius:99px;padding:6px 12px}
 .impl .preco{margin:0 0 4px}
-.impl .cta{width:100%;margin-top:14px;background:#0f4a35;color:#fff;box-shadow:none}
+.impl .cta{width:100%;margin-top:12px;background:#0f4a35;color:#fff;box-shadow:none;text-align:left}
+.impl .cta span{display:flex;flex-direction:column;line-height:1.2}
+.impl .cta small{font:600 13px Inter;opacity:.85;margin-top:3px}
+.impl .cta[data-cta=impl_pro]{background:var(--zap);color:var(--zapink)}
 .impl .cta:hover{background:#13603f}
 @media(max-width:760px){.impl{grid-template-columns:1fr}}
 .juntos{margin-top:26px;text-align:center;color:#d7e7dc;font-size:16px}
@@ -482,9 +485,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
         <p>Você pode instalar sozinho, com o guia passo a passo do programa. Se preferir não se preocupar com nada, a gente conecta na sua máquina, configura a impressora e deixa o cardápio certinho, sem erro e sem faltar nada.</p>
       </div>
       <div class="impl-preco">
-        <div class="preco">R$ 59,90<small> uma vez</small></div>
-        <div class="preco-obs">Depois, só a mensalidade do plano</div>
-        <a class="cta" href="#planos" data-cta="implementacao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Quero a implementação</a>
+        <div class="preco">+ R$ 59,90<small> taxa única</small></div>
+        <div class="preco-obs">Soma com o plano só no 1º mês. Depois, só a mensalidade.</div>
+        <a class="cta" href="#planos" data-cta="impl_start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Start + implementação<small>1º mês R$ 99,80 · depois R$ 39,90</small></span></a>
+        <a class="cta" href="#planos" data-cta="impl_pro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Pro + implementação<small>1º mês R$ 157,80 · depois R$ 97,90</small></span></a>
       </div>
     </div>
     <p class="juntos">Cancela quando quiser, sem multa.</p>
@@ -516,7 +520,7 @@ footer b{color:#fff;font:900 22px Archivo,sans-serif;display:block;margin-bottom
     <details><summary>Serve pros pedidos do iFood?</summary><p>O Zap Comanda é pros pedidos que chegam direto no seu WhatsApp, sem taxa de aplicativo. Os do iFood continuam saindo pelo próprio iFood.</p></details>
     <details><summary>Qual a diferença entre o Start e o Pro?</summary><p>No Start, o Zap Comanda lê o pedido, imprime a comanda e manda o resumo pro cliente, e a conversa continua com você. No Pro, um robô conversa com o cliente: tira dúvidas, anota, confere o endereço e só imprime depois que o cliente confirma.</p></details>
     <details><summary>Posso começar no Start e mudar pro Pro depois?</summary><p>Pode. É só chamar a gente no WhatsApp que a troca é feita na hora, sem reinstalar nada.</p></details>
-    <details><summary>A instalação é cobrada à parte?</summary><p>Instalar sozinho não custa nada: o programa tem um guia passo a passo. Se preferir que a gente faça tudo, a implementação custa R$ 59,90, uma única vez: conectamos na sua máquina, configuramos a impressora e deixamos o cardápio certinho. Depois, só a mensalidade do plano.</p></details>
+    <details><summary>A instalação é cobrada à parte?</summary><p>Instalar sozinho não custa nada: o programa tem um guia passo a passo. Se preferir que a gente faça tudo, a implementação é uma taxa única de R$ 59,90, somada ao plano só no 1º mês (ex.: Start fica R$ 99,80 no 1º mês e R$ 39,90 depois). A gente conecta na sua máquina, configura a impressora e deixa o cardápio certinho.</p></details>
   </div>
 </section>
 
@@ -533,7 +537,8 @@ const WHATS = '18991886090';
 const MSGS = {
   basico: 'Oi! Vi a página do Zap Comanda e quero o plano Start, de R$ 39,90 por mês.',
   pro: 'Oi! Vi a página do Zap Comanda e quero o plano Pro, de R$ 97,90 por mês.',
-  implementacao: 'Oi! Vi a página do Zap Comanda e quero a implementação feita pela equipe (R$ 59,90, uma vez).',
+  impl_start: 'Oi! Vi a página do Zap Comanda e quero o plano Start com a implementação feita pela equipe (R$ 39,90 + R$ 59,90 no 1º mês).',
+  impl_pro: 'Oi! Vi a página do Zap Comanda e quero o plano Pro com a implementação feita pela equipe (R$ 97,90 + R$ 59,90 no 1º mês).',
 };
 if (WHATS) {
   const num = WHATS.replace(/\D/g, '').replace(/^55/, '');
